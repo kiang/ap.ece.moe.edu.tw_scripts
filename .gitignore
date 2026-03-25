@@ -1,1 +1,11 @@
 vendor/
+game/base*
+game/failed
+game/training/
+game/cookies.json
+game/task.json
+game/qq.png
+game/qq.txt
+game/qq_orig.png
+game/captcha_model_best.pth
+game/training_history.png
