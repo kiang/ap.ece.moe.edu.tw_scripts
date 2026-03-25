@@ -1,6 +1,7 @@
 <?php
-$basePath = dirname(__DIR__);
-include $basePath . '/vendor/autoload.php';
+$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+$basePath = $dataRepo;
+include dirname(__DIR__) . '/vendor/autoload.php';
 
 use Goutte\Client;
 use Symfony\Component\BrowserKit\CookieJar;
