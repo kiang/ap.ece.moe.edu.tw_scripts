@@ -4,7 +4,9 @@ $basePath = $dataRepo;
 
 use Goutte\Client;
 use Symfony\Component\BrowserKit\CookieJar;
+use Symfony\Component\HttpClient\HttpClient;
 
+$httpClient = HttpClient::create(['verify_peer' => false, 'verify_host' => false]);
 $cookieFile = __DIR__ . '/cookies.json';
 
 if (file_exists($cookieFile)) {
@@ -13,9 +15,9 @@ if (file_exists($cookieFile)) {
 if (!empty($cookies)) {
     $cookieJar = new CookieJar();
     $cookieJar->updateFromSetCookie($cookies);
-    $client = new Client(null, null, $cookieJar);
+    $client = new Client($httpClient, null, $cookieJar);
 } else {
-    $client = new Client();
+    $client = new Client($httpClient);
 }
 
 $client->setServerParameter('HTTP_USER_AGENT', 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:73.0) Gecko/20100101 Firefox/73.0');
