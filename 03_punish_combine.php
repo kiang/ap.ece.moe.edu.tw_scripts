@@ -1,5 +1,5 @@
 <?php
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+require __DIR__ . '/config.php';
 // Load preschools data
 $preschools = json_decode(file_get_contents($dataRepo . '/docs/preschools.json'), true);
 

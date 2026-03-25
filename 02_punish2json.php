@@ -1,5 +1,5 @@
 <?php
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+require __DIR__ . '/config.php';
 foreach (glob($dataRepo . '/raw/punish/*/item_*.html') as $htmlFile) {
     $p = pathinfo($htmlFile);
     $p['dirname'] = str_replace('/raw/', '/docs/data/', $p['dirname']);

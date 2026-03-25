@@ -2,9 +2,8 @@
 /**
  * Modified version of fast.php that uses the custom trained Tesseract model
  */
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+require dirname(__DIR__) . '/config.php';
 $basePath = $dataRepo;
-include dirname(__DIR__) . '/vendor/autoload.php';
 
 use Goutte\Client;
 use Symfony\Component\BrowserKit\CookieJar;

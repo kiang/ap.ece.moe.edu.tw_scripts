@@ -1,6 +1,5 @@
 <?php
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
-include __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/config.php';
 
 use Goutte\Client;
 

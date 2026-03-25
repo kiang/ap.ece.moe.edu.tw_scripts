@@ -1,7 +1,6 @@
 <?php
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+require __DIR__ . '/config.php';
 $basePath = $dataRepo;
-include __DIR__ . '/vendor/autoload.php';
 
 use Goutte\Client;
 use Symfony\Component\HttpClient\HttpClient;

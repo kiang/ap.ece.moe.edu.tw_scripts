@@ -1,5 +1,5 @@
 <?php
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+require __DIR__ . '/config.php';
 $basePath = $dataRepo;
 $count = [
     'monthly1' => [],

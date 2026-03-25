@@ -1,5 +1,5 @@
 <?php
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+require __DIR__ . '/config.php';
 $basePath = $dataRepo;
 $cityPath = $basePath . '/docs/data/summary3';
 if(!file_exists($cityPath)) {

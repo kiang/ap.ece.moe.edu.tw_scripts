@@ -3,9 +3,8 @@
  * CAPTCHA resolver using PyTorch model
  * This version uses the trained PyTorch CNN model for better accuracy
  */
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+require dirname(__DIR__) . '/config.php';
 $basePath = $dataRepo;
-include dirname(__DIR__) . '/vendor/autoload.php';
 
 use Goutte\Client;
 use Symfony\Component\BrowserKit\CookieJar;

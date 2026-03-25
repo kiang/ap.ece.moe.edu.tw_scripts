@@ -1,11 +1,10 @@
 <?php
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+require __DIR__ . '/config.php';
 
 /**
  * open data from https://data.gov.tw/dataset/96649
  */
 $basePath = $dataRepo;
-include __DIR__ . '/vendor/autoload.php';
 
 use Goutte\Client;
 

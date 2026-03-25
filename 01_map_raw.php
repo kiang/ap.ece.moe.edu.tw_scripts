@@ -1,5 +1,5 @@
 <?php
-$dataRepo = '/home/kiang/public_html/ap.ece.moe.edu.tw';
+require __DIR__ . '/config.php';
 $areas = json_decode(file_get_contents(__DIR__ . '/areas.json'), true);
 $basePath = $dataRepo . '/raw/map';
 if (!file_exists($basePath)) {
