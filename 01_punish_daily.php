@@ -131,8 +131,10 @@ function parseCardBlock(string $block): array
 /**
  * Merge new records into a school's existing JSON file, then save.
  *
- * Deduplication key is case# (index 1) concatenated with violation (index 3).
- * This combination is stable across runs and uniquely identifies a ruling.
+ * Deduplication key is case# (index 1) + violation (index 3) + person (index 4).
+ * All three fields are needed: the same case number and violation text can appear
+ * on multiple rows when several individuals are penalised under the same ruling
+ * (e.g. the responsible person and an employee each receive separate penalties).
  * Records are sorted ascending by date (index 0) before writing.
  *
  * @param string  $filePath   Absolute path to the school's .json file.
@@ -149,11 +151,11 @@ function mergeAndSave(string $filePath, array $newRecords): void
     // Build a lookup of already-stored records so we can skip duplicates.
     $seen = [];
     foreach ($existing as $record) {
-        $seen[$record[1] . $record[3]] = true;
+        $seen[$record[1] . $record[3] . $record[4]] = true;
     }
 
     foreach ($newRecords as $record) {
-        $key = $record[1] . $record[3];
+        $key = $record[1] . $record[3] . $record[4];
         if (!isset($seen[$key])) {
             $existing[]  = $record;
             $seen[$key]  = true;
